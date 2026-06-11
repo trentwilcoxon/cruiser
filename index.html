@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GMLSD Values</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;800&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #F4F4F4;
+    font-family: 'Nunito', sans-serif;
+    color: #1A1A1A;
+    min-height: 100vh;
+    padding: 32px 16px 60px;
+  }
+
+  .page { max-width: 680px; margin: 0 auto; }
+
+  .hero {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .hero .horse-row {
+    font-size: 3rem;
+    letter-spacing: 8px;
+    margin-bottom: 12px;
+    animation: gallop 3s ease-in-out infinite;
+  }
+  @keyframes gallop {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+  .hero h1 {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 3.2rem;
+    color: #C8102E;
+    line-height: 1.1;
+    text-shadow: 3px 3px 0px #555555;
+  }
+  .hero .sub {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #555555;
+    margin-top: 10px;
+  }
+
+  .section-label {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #888888;
+    margin-bottom: 10px;
+  }
+
+  .values-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+
+  .value-card {
+    background: white;
+    border-radius: 20px;
+    padding: 24px 22px;
+    border-left: 6px solid transparent;
+    box-shadow: 0 4px 0px rgba(0,0,0,0.08);
+    transition: transform 0.15s;
+  }
+  .value-card:hover { transform: translateY(-3px); }
+
+  .value-card.red    { border-color: #C8102E; }
+  .value-card.dark   { border-color: #1A1A1A; }
+  .value-card.grey   { border-color: #7A7A7A; }
+  .value-card.red2   { border-color: #C8102E; }
+  .value-card.dark2  { border-color: #1A1A1A; }
+
+  .value-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .value-letter {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 2rem;
+    min-width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: white;
+  }
+  .value-card.red .value-letter    { background: #C8102E; }
+  .value-card.dark .value-letter   { background: #1A1A1A; }
+  .value-card.grey .value-letter   { background: #7A7A7A; }
+  .value-card.red2 .value-letter   { background: #C8102E; }
+  .value-card.dark2 .value-letter  { background: #1A1A1A; }
+
+  .value-icon { font-size: 1.6rem; }
+
+  .value-title {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 1.4rem;
+  }
+  .value-card.red .value-title    { color: #C8102E; }
+  .value-card.dark .value-title   { color: #1A1A1A; }
+  .value-card.grey .value-title   { color: #5A5A5A; }
+  .value-card.red2 .value-title   { color: #C8102E; }
+  .value-card.dark2 .value-title  { color: #1A1A1A; }
+
+  .value-commitment {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #2A2A2A;
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+
+  .value-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .value-bullets li {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #3a3a3a;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .bullet-dot {
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .acronym-banner {
+    background: #1A1A1A;
+    border-radius: 20px;
+    padding: 28px 24px;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .acronym-banner h2 {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 1.6rem;
+    color: #ffffff;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  .acronym-letters {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .acronym-chip {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 1.1rem;
+    padding: 8px 16px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .acronym-chip.r { background: #C8102E; color: white; }
+  .acronym-chip.g { background: #7A7A7A; color: white; }
+  .acronym-chip.m { background: white; color: #1A1A1A; }
+
+  @media (max-width: 500px) {
+    .hero h1 { font-size: 2.4rem; }
+    .value-card { padding: 18px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="horse-row">🐴 🏫 🐴</div>
+    <h1>Our School Values</h1>
+    <p class="sub">Groveport Madison Local School District</p>
+  </div>
+
+  <p class="section-label">What We Stand For</p>
+  <div class="values-list">
+
+    <div class="value-card red">
+      <div class="value-header">
+        <div class="value-letter">G</div>
+        <div>
+          <div class="value-icon">🎯</div>
+          <div class="value-title">Growth</div>
+        </div>
+      </div>
+      <p class="value-commitment">We commit to improving ourselves every day.</p>
+      <ul class="value-bullets">
+        <li><span class="bullet-dot">▸</span><span>Use mistakes as opportunities to do better next time.</span></li>
+        <li><span class="bullet-dot">▸</span><span>Work hard to hit your academic and personal goals.</span></li>
+        <li><span class="bullet-dot">▸</span><span>Show steady progress in your behavior, attendance, and grades.</span></li>
+        <li><span class="bullet-dot">▸</span><span>Build a strong relationship with your school community.</span></li>
+      </ul>
+    </div>
+
+    <div class="value-card dark">
+      <div class="value-header">
+        <div class="value-letter">M</div>
+        <div>
+          <div class="value-icon">🧠</div>
+          <div class="value-title">Mindfulness</div>
+        </div>
+      </div>
+      <p class="value-commitment">We think before we act and stay aware of our choices.</p>
+      <ul class="value-bullets">
+        <li><span class="bullet-dot">▸</span><span>Read the room to understand what is happening around you.</span></li>
+        <li><span class="bullet-dot">▸</span><span>Think honestly about your own actions and emotions.</span></li>
+        <li><span class="bullet-dot">▸</span><span>Pay attention to how your choices impact other people.</span></li>
+        <li><span class="bullet-dot">▸</span><span>Keep control of your energy, words, and actions.</span></li>
+      </ul>
+    </div>
+
+    <div class="value-card grey">
+      <div class="value-header">
+        <div class="value-letter">L</div>
+        <div>
+          <div class="value-icon">⚡</div>
+          <div class="value-title">Leadership</div>
+        </div>
+      </div>
+      <p class="value-commitment">We take action to set a positive example for others.</p>
+      <ul class="value-bullets">
+        <li><span class="bullet-dot">▸</span><span>Help peers resolve conflicts peacefully and fairly.</span></li>
+        <li><span class="bullet-dot">▸</span><span>Encourage the people around you to make good choices.</span></li>
+        <li><span class="bullet-dot">▸</span><span>Act as a responsible citizen in your school.</span></li>
+      </ul>
+    </div>
+
+    <div class="value-card red2">
+      <div class="value-header">
+        <div class="value-letter">S</div>
+        <div>
+          <div class="value-icon">🛡️</div>
+          <div class="value-title">Safety</div>
+        </div>
+      </div>
+      <p class="value-commitment">We protect the physical, emotional, and social well-being of everyone.</p>
+      <ul class="value-bullets">
+        <li><span class="bullet-dot">▸</span><span>Follow safety rules and respect personal space to prevent injuries.</span></li>
+        <li><span class="bullet-dot">▸</span><span>Use encouraging words and actively reject teasing or exclusion.</span></li>
+        <li><span class="bullet-dot">▸</span><span>Respect personal boundaries and diverse backgrounds to include everyone.</span></li>
+      </ul>
+    </div>
+
+    <div class="value-card dark2">
+      <div class="value-header">
+        <div class="value-letter">D</div>
+        <div>
+          <div class="value-icon">💼</div>
+          <div class="value-title">Duty</div>
+        </div>
+      </div>
+      <p class="value-commitment">We do what is right and fulfill our obligations.</p>
+      <ul class="value-bullets">
+        <li><span class="bullet-dot">▸</span><span>Finish all assigned school work on time.</span></li>
+        <li><span class="bullet-dot">▸</span><span>Take care of your environment and keep your school clean.</span></li>
+        <li><span class="bullet-dot">▸</span><span>Treat every person exactly how you want to be treated.</span></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="acronym-banner">
+    <h2>Together We Are GMLSD</h2>
+    <div class="acronym-letters">
+      <div class="acronym-chip r">G &nbsp; Growth</div>
+      <div class="acronym-chip g">M &nbsp; Mindfulness</div>
+      <div class="acronym-chip m">L &nbsp; Leadership</div>
+      <div class="acronym-chip r">S &nbsp; Safety</div>
+      <div class="acronym-chip g">D &nbsp; Duty</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
